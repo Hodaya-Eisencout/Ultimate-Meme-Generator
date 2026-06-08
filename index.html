@@ -23,7 +23,15 @@
 
         <section class="editor-container">
             <h2>Editor</h2>
-            <input type="text" class="line-txt-input" placeholder="Enter meme text" oninput="onSetLineTxt(this.value)">
+            <div class="editor-controls">
+                <input type="text" class="line-txt-input" placeholder="Enter meme text"
+                    oninput="onSetLineTxt(this.value)">
+
+                <input type="color" value="#ffffff" oninput="onSetColor(this.value)">
+
+                <button onclick="onChangeFontSize(2)">A+</button>
+                <button onclick="onChangeFontSize(-2)">A-</button>
+            </div>
 
             <canvas id="meme-canvas" width="500" height="500"></canvas>
         </section>

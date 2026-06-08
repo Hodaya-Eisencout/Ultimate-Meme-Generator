@@ -38,3 +38,13 @@ function onSetLineTxt(txt) {
     setLineTxt(txt)
     renderMeme()
 }
+
+function onSetColor(color) {
+    setColor(color)
+    renderMeme()
+}
+
+function onChangeFontSize(diff) {
+    changeFontSize(diff)
+    renderMeme()
+}
