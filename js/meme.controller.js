@@ -12,21 +12,26 @@ function initMeme() {
 
 function renderMeme() {
     const meme = getMeme()
+    const img = getImgById(meme.selectedImgId)
 
-    gCtx.fillStyle = '#ddd'
-    gCtx.fillRect(0, 0, gElCanvas.width, gElCanvas.height)
+    const elImg = new Image()
+    elImg.src = img.url
 
-    const line = meme.lines[0]
+    elImg.onload = () => {
+        gCtx.drawImage(elImg, 0, 0, gElCanvas.width, gElCanvas.height)
 
-    gCtx.fillStyle = line.color
-    gCtx.font = `${line.size}px Arial`
-    gCtx.textAlign = 'center'
+        const line = meme.lines[0]
 
-    gCtx.strokeStyle = 'black'
-    gCtx.lineWidth = 2
+        gCtx.fillStyle = line.color
+        gCtx.font = `${line.size}px Arial`
+        gCtx.textAlign = 'center'
 
-    gCtx.strokeText(line.txt, gElCanvas.width / 2, 80)
-    gCtx.fillText(line.txt, gElCanvas.width / 2, 80)
+        gCtx.strokeStyle = 'black'
+        gCtx.lineWidth = 2
+
+        gCtx.strokeText(line.txt, gElCanvas.width / 2, 80)
+        gCtx.fillText(line.txt, gElCanvas.width / 2, 80)
+    }
 }
 
 function onSetLineTxt(txt) {
