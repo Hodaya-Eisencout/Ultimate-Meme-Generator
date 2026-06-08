@@ -1,0 +1,25 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.main-header {
+    text-align: center;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+main {
+    padding: 20px;
+}
+
+.gallery-container,
+.editor-container {
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 20px;
+}
