@@ -118,3 +118,9 @@ function onMoveLine(diff) {
     moveLine(diff)
     renderMeme()
 }
+
+function onDownloadMeme(elLink) {
+    const dataUrl = gElCanvas.toDataURL('image/jpeg')
+
+    elLink.href = dataUrl
+}
