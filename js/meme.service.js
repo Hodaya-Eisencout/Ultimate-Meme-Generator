@@ -79,3 +79,8 @@ function deleteLine() {
 function setSelectedLine(lineIdx) {
     gMeme.selectedLineIdx = lineIdx
 }
+
+function moveLine(diff) {
+    const line = getSelectedLine()
+    line.y += diff
+}

@@ -113,3 +113,8 @@ function onCanvasClick(ev) {
     renderMeme()
     updateLineInput()
 }
+
+function onMoveLine(diff) {
+    moveLine(diff)
+    renderMeme()
+}
