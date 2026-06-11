@@ -24,7 +24,7 @@ function renderMeme() {
 
             gCtx.fillStyle = line.color
             gCtx.font = `${line.size}px Arial`
-            gCtx.textAlign = 'center'
+            gCtx.textAlign = line.align
 
             gCtx.strokeStyle = 'black'
             gCtx.lineWidth = 2
@@ -133,4 +133,9 @@ function showEditor() {
 function onBackToGallery() {
     document.querySelector('.editor-container').classList.add('hidden')
     document.querySelector('.gallery-container').classList.remove('hidden')
+}
+
+function onSetAlign(align) {
+    setLineAlign(align, gElCanvas.width)
+    renderMeme()
 }

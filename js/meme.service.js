@@ -9,14 +9,16 @@ var gMeme = {
             size: 40,
             color: 'white',
             x: 250,
-            y: 80
+            y: 80,
+            align: 'center'
         },
         {
             txt: 'Bottom Text',
             size: 40,
             color: 'white',
             x: 250,
-            y: 160
+            y: 160,
+            align: 'center'
         }
     ]
 }
@@ -59,7 +61,8 @@ function addLine() {
         size: 40,
         color: 'white',
         x: 250,
-        y: 80 + (gMeme.lines.length * 80)
+        y: 80 + (gMeme.lines.length * 80),
+        align: 'center'
     }
 
     gMeme.lines.push(line)
@@ -83,4 +86,22 @@ function setSelectedLine(lineIdx) {
 function moveLine(diff) {
     const line = getSelectedLine()
     line.y += diff
+}
+
+function setLineAlign(align, canvasWidth) {
+    const line = getSelectedLine()
+
+    line.align = align
+
+    if (align === 'left') {
+        line.x = 50
+    }
+
+    if (align === 'center') {
+        line.x = canvasWidth / 2
+    }
+
+    if (align === 'right') {
+        line.x = canvasWidth - 50
+    }
 }
