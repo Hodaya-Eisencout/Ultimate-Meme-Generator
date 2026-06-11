@@ -20,17 +20,22 @@ function renderMeme() {
     elImg.onload = () => {
         gCtx.drawImage(elImg, 0, 0, gElCanvas.width, gElCanvas.height)
 
-        const line = meme.lines[0]
+        meme.lines.forEach((line, idx) => {
 
-        gCtx.fillStyle = line.color
-        gCtx.font = `${line.size}px Arial`
-        gCtx.textAlign = 'center'
+            const y = idx === 0
+                ? 80
+                : gElCanvas.height - 40
 
-        gCtx.strokeStyle = 'black'
-        gCtx.lineWidth = 2
+            gCtx.fillStyle = line.color
+            gCtx.font = `${line.size}px Arial`
+            gCtx.textAlign = 'center'
 
-        gCtx.strokeText(line.txt, gElCanvas.width / 2, 80)
-        gCtx.fillText(line.txt, gElCanvas.width / 2, 80)
+            gCtx.strokeStyle = 'black'
+            gCtx.lineWidth = 2
+
+            gCtx.strokeText(line.txt, gElCanvas.width / 2, y)
+            gCtx.fillText(line.txt, gElCanvas.width / 2, y)
+        })
     }
 }
 
@@ -47,4 +52,8 @@ function onSetColor(color) {
 function onChangeFontSize(diff) {
     changeFontSize(diff)
     renderMeme()
+}
+
+function onSwitchLine() {
+    switchLine()
 }

@@ -5,7 +5,12 @@ var gMeme = {
     selectedLineIdx: 0,
     lines: [
         {
-            txt: 'I love memes',
+            txt: 'Top Text',
+            size: 40,
+            color: 'white'
+        },
+        {
+            txt: 'Bottom Text',
             size: 40,
             color: 'white'
         }
@@ -30,4 +35,12 @@ function setColor(color) {
 
 function changeFontSize(diff) {
     gMeme.lines[gMeme.selectedLineIdx].size += diff
+}
+
+function switchLine() {
+    gMeme.selectedLineIdx++
+
+    if (gMeme.selectedLineIdx >= gMeme.lines.length) {
+        gMeme.selectedLineIdx = 0
+    }
 }
