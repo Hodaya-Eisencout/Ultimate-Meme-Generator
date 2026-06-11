@@ -48,3 +48,14 @@ function switchLine() {
 function getSelectedLine() {
     return gMeme.lines[gMeme.selectedLineIdx]
 }
+
+function addLine() {
+    const line = {
+        txt: 'New Text',
+        size: 40,
+        color: 'white'
+    }
+
+    gMeme.lines.push(line)
+    gMeme.selectedLineIdx = gMeme.lines.length - 1
+}

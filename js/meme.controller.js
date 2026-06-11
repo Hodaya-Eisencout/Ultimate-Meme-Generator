@@ -22,9 +22,7 @@ function renderMeme() {
 
         meme.lines.forEach((line, idx) => {
 
-            const y = idx === 0
-                ? 80
-                : gElCanvas.height - 40
+            const y = 80 + (idx * 80)
 
             gCtx.fillStyle = line.color
             gCtx.font = `${line.size}px Arial`
@@ -76,4 +74,10 @@ function updateLineInput() {
     const elInput = document.querySelector('#line-txt-input')
 
     elInput.value = line.txt
+}
+
+function onAddLine() {
+    addLine()
+    renderMeme()
+    updateLineInput()
 }
