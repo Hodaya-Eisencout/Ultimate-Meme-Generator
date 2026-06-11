@@ -17,5 +17,6 @@ function renderGallery() {
 
 function onImgSelect(imgId) {
     setImg(imgId)
+    showEditor()
     renderMeme()
 }

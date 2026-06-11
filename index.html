@@ -17,12 +17,13 @@
 
     <main>
 
-        <section class="gallery-container">
+        <section class="gallery-container main-view">
             <h2>Gallery</h2>
         </section>
 
-        <section class="editor-container">
+        <section class="editor-container main-view hidden">
             <h2>Editor</h2>
+            <button onclick="onBackToGallery()">Back to Gallery</button>
             <div class="editor-controls">
                 <input id="line-txt-input" type="text" class="line-txt-input" placeholder="Enter meme text"
                     oninput="onSetLineTxt(this.value)">

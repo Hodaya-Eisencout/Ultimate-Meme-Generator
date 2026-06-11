@@ -124,3 +124,13 @@ function onDownloadMeme(elLink) {
 
     elLink.href = dataUrl
 }
+
+function showEditor() {
+    document.querySelector('.gallery-container').classList.add('hidden')
+    document.querySelector('.editor-container').classList.remove('hidden')
+}
+
+function onBackToGallery() {
+    document.querySelector('.editor-container').classList.add('hidden')
+    document.querySelector('.gallery-container').classList.remove('hidden')
+}
