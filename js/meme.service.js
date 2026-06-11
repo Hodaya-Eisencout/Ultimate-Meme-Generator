@@ -44,3 +44,7 @@ function switchLine() {
         gMeme.selectedLineIdx = 0
     }
 }
+
+function getSelectedLine() {
+    return gMeme.lines[gMeme.selectedLineIdx]
+}

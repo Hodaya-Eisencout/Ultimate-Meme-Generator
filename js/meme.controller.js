@@ -35,6 +35,17 @@ function renderMeme() {
 
             gCtx.strokeText(line.txt, gElCanvas.width / 2, y)
             gCtx.fillText(line.txt, gElCanvas.width / 2, y)
+
+            if (idx === meme.selectedLineIdx) {
+                const textWidth = gCtx.measureText(line.txt).width
+
+                gCtx.strokeRect(
+                    gElCanvas.width / 2 - textWidth / 2 - 10,
+                    y - line.size,
+                    textWidth + 20,
+                    line.size + 15
+                )
+            }
         })
     }
 }
@@ -56,4 +67,13 @@ function onChangeFontSize(diff) {
 
 function onSwitchLine() {
     switchLine()
+    renderMeme()
+    updateLineInput()
+}
+
+function updateLineInput() {
+    const line = getSelectedLine()
+    const elInput = document.querySelector('#line-txt-input')
+
+    elInput.value = line.txt
 }
