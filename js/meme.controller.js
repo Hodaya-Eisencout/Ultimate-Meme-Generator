@@ -22,8 +22,6 @@ function renderMeme() {
 
         meme.lines.forEach((line, idx) => {
 
-            const y = 80 + (idx * 80)
-
             gCtx.fillStyle = line.color
             gCtx.font = `${line.size}px Arial`
             gCtx.textAlign = 'center'
@@ -31,15 +29,15 @@ function renderMeme() {
             gCtx.strokeStyle = 'black'
             gCtx.lineWidth = 2
 
-            gCtx.strokeText(line.txt, gElCanvas.width / 2, y)
-            gCtx.fillText(line.txt, gElCanvas.width / 2, y)
+            gCtx.strokeText(line.txt, line.x, line.y)
+            gCtx.fillText(line.txt, line.x, line.y)
 
             if (idx === meme.selectedLineIdx) {
                 const textWidth = gCtx.measureText(line.txt).width
 
                 gCtx.strokeRect(
-                    gElCanvas.width / 2 - textWidth / 2 - 10,
-                    y - line.size,
+                    line.x - textWidth / 2 - 10,
+                    line.y - line.size,
                     textWidth + 20,
                     line.size + 15
                 )
@@ -78,6 +76,12 @@ function updateLineInput() {
 
 function onAddLine() {
     addLine()
+    renderMeme()
+    updateLineInput()
+}
+
+function onDeleteLine() {
+    deleteLine()
     renderMeme()
     updateLineInput()
 }

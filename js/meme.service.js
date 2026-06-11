@@ -7,12 +7,16 @@ var gMeme = {
         {
             txt: 'Top Text',
             size: 40,
-            color: 'white'
+            color: 'white',
+            x: 250,
+            y: 80
         },
         {
             txt: 'Bottom Text',
             size: 40,
-            color: 'white'
+            color: 'white',
+            x: 250,
+            y: 160
         }
     ]
 }
@@ -53,9 +57,21 @@ function addLine() {
     const line = {
         txt: 'New Text',
         size: 40,
-        color: 'white'
+        color: 'white',
+        x: 250,
+        y: 80 + (gMeme.lines.length * 80)
     }
 
     gMeme.lines.push(line)
     gMeme.selectedLineIdx = gMeme.lines.length - 1
+}
+
+function deleteLine() {
+    if (gMeme.lines.length === 1) return
+
+    gMeme.lines.splice(gMeme.selectedLineIdx, 1)
+
+    if (gMeme.selectedLineIdx >= gMeme.lines.length) {
+        gMeme.selectedLineIdx = gMeme.lines.length - 1
+    }
 }
