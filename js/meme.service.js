@@ -75,3 +75,7 @@ function deleteLine() {
         gMeme.selectedLineIdx = gMeme.lines.length - 1
     }
 }
+
+function setSelectedLine(lineIdx) {
+    gMeme.selectedLineIdx = lineIdx
+}

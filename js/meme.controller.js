@@ -85,3 +85,31 @@ function onDeleteLine() {
     renderMeme()
     updateLineInput()
 }
+
+function onCanvasClick(ev) {
+    const meme = getMeme()
+    const clickedPos = {
+        x: ev.offsetX,
+        y: ev.offsetY
+    }
+
+    const clickedLineIdx = meme.lines.findIndex(line => {
+        const textWidth = gCtx.measureText(line.txt).width
+
+        const minX = line.x - textWidth / 2 - 10
+        const maxX = line.x + textWidth / 2 + 10
+        const minY = line.y - line.size
+        const maxY = line.y + 15
+
+        return clickedPos.x >= minX &&
+               clickedPos.x <= maxX &&
+               clickedPos.y >= minY &&
+               clickedPos.y <= maxY
+    })
+
+    if (clickedLineIdx === -1) return
+
+    setSelectedLine(clickedLineIdx)
+    renderMeme()
+    updateLineInput()
+}
