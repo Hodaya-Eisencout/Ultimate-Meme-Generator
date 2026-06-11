@@ -10,7 +10,8 @@ var gMeme = {
             color: 'white',
             x: 250,
             y: 80,
-            align: 'center'
+            align: 'center',
+            fontFamily: 'Arial'
         },
         {
             txt: 'Bottom Text',
@@ -18,7 +19,8 @@ var gMeme = {
             color: 'white',
             x: 250,
             y: 160,
-            align: 'center'
+            align: 'center',
+            fontFamily: 'Arial'
         }
     ]
 }
@@ -62,7 +64,8 @@ function addLine() {
         color: 'white',
         x: 250,
         y: 80 + (gMeme.lines.length * 80),
-        align: 'center'
+        align: 'center',
+        fontFamily: 'Arial'
     }
 
     gMeme.lines.push(line)
@@ -104,4 +107,9 @@ function setLineAlign(align, canvasWidth) {
     if (align === 'right') {
         line.x = canvasWidth - 50
     }
+}
+
+function setFontFamily(fontFamily) {
+    const line = getSelectedLine()
+    line.fontFamily = fontFamily
 }

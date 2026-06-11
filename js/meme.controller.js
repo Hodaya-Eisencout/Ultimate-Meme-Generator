@@ -23,7 +23,7 @@ function renderMeme() {
         meme.lines.forEach((line, idx) => {
 
             gCtx.fillStyle = line.color
-            gCtx.font = `${line.size}px Arial`
+            gCtx.font = `${line.size}px ${line.fontFamily}`
             gCtx.textAlign = line.align
 
             gCtx.strokeStyle = 'black'
@@ -137,5 +137,10 @@ function onBackToGallery() {
 
 function onSetAlign(align) {
     setLineAlign(align, gElCanvas.width)
+    renderMeme()
+}
+
+function onSetFont(fontFamily) {
+    setFontFamily(fontFamily)
     renderMeme()
 }
