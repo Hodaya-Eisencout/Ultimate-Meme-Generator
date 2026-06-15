@@ -144,3 +144,9 @@ function onSetFont(fontFamily) {
     setFontFamily(fontFamily)
     renderMeme()
 }
+
+function onAddSticker(sticker) {
+    addSticker(sticker)
+    renderMeme()
+    updateLineInput()
+}

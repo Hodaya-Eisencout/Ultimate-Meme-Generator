@@ -89,3 +89,14 @@
     max-width: 500px;
     height: auto;
 }
+
+.stickers {
+    display: flex;
+    gap: 10px;
+}
+
+.stickers button {
+    flex: 1;
+    font-size: 24px;
+    padding: 8px;
+}

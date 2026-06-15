@@ -113,3 +113,21 @@ function setFontFamily(fontFamily) {
     const line = getSelectedLine()
     line.fontFamily = fontFamily
 }
+
+function addSticker(sticker) {
+    const stickersCount = gMeme.lines.filter(line => line.isSticker).length
+
+    const line = {
+        txt: sticker,
+        size: 45,
+        color: 'white',
+        x: 180 + (stickersCount * 60),
+        y: 250,
+        align: 'center',
+        fontFamily: 'Arial',
+        isSticker: true
+    }
+
+    gMeme.lines.push(line)
+    gMeme.selectedLineIdx = gMeme.lines.length - 1
+}
