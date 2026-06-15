@@ -51,6 +51,7 @@ function onDeleteSavedMeme(ev, savedMemeId) {
 
 function onSetFilter(filterBy) {
     setFilterBy(filterBy)
+    document.querySelector('.search-input').value = filterBy
     renderGallery()
 }
 

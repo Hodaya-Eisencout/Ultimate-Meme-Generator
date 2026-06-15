@@ -2,36 +2,40 @@
     padding: 40px;
 }
 
-.gallery-container img {
-    width: 125px;
-    height: 125px;
-    object-fit: cover;
-    margin: 8px;
-    cursor: pointer;
-}
-
 .search-input {
     width: 300px;
     padding: 12px;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     font-size: 16px;
 }
 
+.upload-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: var(--clr-primary);
+    color: white;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.gallery-images,
 .saved-memes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.gallery-images img,
+.saved-meme img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    cursor: pointer;
 }
 
 .saved-meme {
     position: relative;
-}
-
-.saved-meme img {
-    width: 125px;
-    height: 125px;
-    object-fit: cover;
-    cursor: pointer;
 }
 
 .saved-meme button {
@@ -42,13 +46,34 @@
     cursor: pointer;
 }
 
-.upload-btn {
-    display: inline-block;
-    padding: 12px 20px;
-    background-color: #ff7f00;
-    color: white;
+.gallery-images img {
+    transition: transform .2s;
+}
+
+.gallery-images img:hover {
+    transform: scale(1.05);
+}
+
+.selected-img {
+    outline: 3px solid #ff7f00;
+}
+
+.keyword-list {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.keyword-list button {
+    border: none;
+    background: none;
     cursor: pointer;
-    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.keyword-list button:hover {
+    color: var(--clr-primary);
 }
 
 @media (max-width: 600px) {
@@ -56,13 +81,7 @@
         padding: 20px;
     }
 
-    .gallery-container img {
-        width: 90px;
-        height: 90px;
-    }
-
     .search-input {
         width: 100%;
     }
 }
-

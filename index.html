@@ -28,7 +28,14 @@
             <h2>Gallery</h2>
 
             <input type="text" class="search-input" placeholder="Search memes..." oninput="onSetFilter(this.value)">
-           
+            <div class="keyword-list">
+                <button onclick="onSetFilter('')">All</button>
+                <button onclick="onSetFilter('funny')">funny</button>
+                <button onclick="onSetFilter('baby')">baby</button>
+                <button onclick="onSetFilter('animals')">animals</button>
+                <button onclick="onSetFilter('politics')">politics</button>
+                <button onclick="onSetFilter('movie')">movie</button>
+            </div>
             <label class="upload-btn">
                 Upload Image
                 <input type="file" accept="image/*" onchange="onImgInput(event)" hidden>
@@ -97,8 +104,8 @@
                     <a class="download-btn" href="#" onclick="onDownloadMeme(this)" download="my-meme.jpg">
                         Download
                     </a>
-                    <button onclick="onShareMeme()">Share</button>
-                    <button onclick="onSaveMeme()">Save</button>
+                    <button class="share-btn" onclick="onShareMeme()">Share</button>
+                    <button class="share-btn" onclick="onSaveMeme()">Save</button>
 
                 </div>
 
@@ -106,6 +113,12 @@
         </section>
 
     </main>
+
+    <footer class="main-footer">
+        <h2>memegen</h2>
+        <p>all rights reserved 2026</p>
+    </footer>
+
     <script src="js/storage.service.js"></script>
     <script src="js/gallery.service.js"></script>
     <script src="js/gallery.controller.js"></script>
