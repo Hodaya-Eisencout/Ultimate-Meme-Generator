@@ -1,4 +1,5 @@
 'use strict'
+var STORAGE_KEY = 'savedMemes'
 
 var gMeme = {
     selectedImgId: 1,
@@ -147,4 +148,16 @@ function moveSelectedLine(dx, dy) {
 
     line.x += dx
     line.y += dy
+}
+
+function saveMeme(dataUrl) {
+    const savedMemes = loadFromStorage(STORAGE_KEY) || []
+
+    savedMemes.push(dataUrl)
+
+    saveToStorage(STORAGE_KEY, savedMemes)
+}
+
+function getSavedMemes() {
+    return loadFromStorage(STORAGE_KEY) || []
 }

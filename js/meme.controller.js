@@ -209,3 +209,9 @@ function getClickedLineIdx(pos) {
             pos.y <= maxY
     })
 }
+
+function onSaveMeme() {
+    const dataUrl = gElCanvas.toDataURL('image/jpeg')
+    saveMeme(dataUrl)
+    renderSavedMemes()
+}
