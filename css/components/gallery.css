@@ -1,0 +1,18 @@
+.gallery-container {
+    padding: 40px;
+}
+
+.gallery-container img {
+    width: 125px;
+    height: 125px;
+    object-fit: cover;
+    margin: 8px;
+    cursor: pointer;
+}
+
+.search-input {
+    width: 300px;
+    padding: 12px;
+    margin-bottom: 30px;
+    font-size: 16px;
+}

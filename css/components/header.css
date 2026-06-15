@@ -1,0 +1,22 @@
+.main-header {
+    background-color: var(--clr-primary);
+    padding: 15px 30px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    margin: 0;
+    color: var(--clr-light);
+}
+
+.main-nav a {
+    color: var(--clr-light);
+    text-decoration: none;
+    margin-inline-start: 20px;
+    font-size: 20px;
+}

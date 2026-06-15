@@ -12,53 +12,82 @@
 <body onload="onInit()">
 
     <header class="main-header">
-        <h1>Meme Generator</h1>
+        <div class="header-content">
+            <h1 class="logo">Meme Generator</h1>
+
+            <nav class="main-nav">
+                <a href="#" onclick="onBackToGallery()">Gallery</a>
+                <a href="#">About</a>
+            </nav>
+        </div>
     </header>
 
     <main>
 
         <section class="gallery-container main-view">
+
             <h2>Gallery</h2>
+
+            <input type="text" class="search-input" placeholder="Search memes...">
+
         </section>
-
         <section class="editor-container main-view hidden">
-            <h2>Editor</h2>
-            <button onclick="onBackToGallery()">Back to Gallery</button>
-            <div class="editor-controls">
-                <input id="line-txt-input" type="text" class="line-txt-input" placeholder="Enter meme text"
-                    oninput="onSetLineTxt(this.value)">
 
-                <input type="color" value="#ffffff" oninput="onSetColor(this.value)">
+            <button class="back-btn" onclick="onBackToGallery()">Back to Gallery</button>
 
-                <button onclick="onSwitchLine()">Switch Line</button>
-                <button onclick="onAddLine()">Add Line</button>
-                <button onclick="onDeleteLine()">Delete Line</button>
-                <button onclick="onChangeFontSize(2)">A+</button>
-                <button onclick="onChangeFontSize(-2)">A-</button>
-                <button onclick="onMoveLine(-10)">⬆</button>
-                <button onclick="onMoveLine(10)">⬇</button>
-                <button onclick="onSetAlign('left')">⬅</button>
-                <button onclick="onSetAlign('center')">↔</button>
-                <button onclick="onSetAlign('right')">➡</button>
-                <select onchange="onSetFont(this.value)">
-                    <option value="Arial">Arial</option>
-                    <option value="Verdana">Verdana</option>
-                    <option value="Georgia">Georgia</option>
-                    <option value="Courier New">Courier New</option>
-                </select>
-                <a href="#" onclick="onDownloadMeme(this)" download="my-meme.jpg">
-                    Download
-                </a>
+            <div class="editor-layout">
+
+                <div class="canvas-container">
+                    <canvas id="meme-canvas" width="500" height="500" onclick="onCanvasClick(event)">
+                    </canvas>
+                </div>
+
+                <div class="editor-controls">
+
+                    <input id="line-txt-input" type="text" class="line-txt-input" placeholder="Enter meme text"
+                        oninput="onSetLineTxt(this.value)">
+
+                    <div class="line-actions">
+                        <button onclick="onSwitchLine()">↕</button>
+                        <button onclick="onAddLine()">+</button>
+                        <button onclick="onDeleteLine()">🗑</button>
+                    </div>
+
+                    <div class="text-actions">
+                        <button onclick="onChangeFontSize(2)">A+</button>
+                        <button onclick="onChangeFontSize(-2)">A-</button>
+                        <button onclick="onSetAlign('left')">⬅</button>
+                        <button onclick="onSetAlign('center')">↔</button>
+                        <button onclick="onSetAlign('right')">➡</button>
+                    </div>
+
+                    <select onchange="onSetFont(this.value)">
+                        <option value="Arial">Arial</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Courier New">Courier New</option>
+                    </select>
+
+                    <input type="color" value="#ffffff" oninput="onSetColor(this.value)">
+
+                    <div class="move-actions">
+                        <button onclick="onMoveLine(-10)">⬆</button>
+                        <button onclick="onMoveLine(10)">⬇</button>
+                    </div>
+
+                    <a class="download-btn" href="#" onclick="onDownloadMeme(this)" download="my-meme.jpg">
+                        Download
+                    </a>
+
+                </div>
+
             </div>
-
-            <canvas id="meme-canvas" width="500" height="500" onclick="onCanvasClick(event)">
-            </canvas>
         </section>
 
     </main>
+
     <script src="js/gallery.service.js"></script>
     <script src="js/gallery.controller.js"></script>
-
     <script src="js/meme.service.js"></script>
     <script src="js/meme.controller.js"></script>
     <script src="js/main.js"></script>

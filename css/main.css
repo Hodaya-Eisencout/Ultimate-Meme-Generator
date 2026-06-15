@@ -1,36 +1,9 @@
-* {
-    box-sizing: border-box;
-}
+@import url(setup/vars.css);
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-}
+@import url(basics/base.css);
+@import url(basics/layout.css);
 
-.main-header {
-    text-align: center;
-    padding: 20px;
-    background-color: #f4f4f4;
-}
+@import url(components/header.css);
+@import url(components/gallery.css);
+@import url(components/editor.css);
 
-main {
-    padding: 20px;
-}
-
-.gallery-container,
-.editor-container {
-    border: 1px solid #ccc;
-    padding: 20px;
-    margin-bottom: 20px;
-}
-
-.gallery-container img {
-    width: 100px;
-    height: 100px;
-    object-fit: cover;
-    margin: 5px;
-}
-
-.hidden {
-    display: none;
-}

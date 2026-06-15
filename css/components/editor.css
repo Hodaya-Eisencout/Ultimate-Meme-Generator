@@ -1,0 +1,69 @@
+.editor-container {
+    padding: 40px;
+    background-color: var(--clr-bg);
+}
+
+.back-btn {
+    margin-bottom: 15px;
+}
+
+.editor-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+}
+
+.canvas-container {
+    background-color: var(--clr-light);
+    padding: 10px;
+}
+
+#meme-canvas {
+    max-width: 100%;
+    display: block;
+}
+
+.editor-controls {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.editor-controls input,
+.editor-controls select,
+.editor-controls button,
+.download-btn {
+    padding: 10px;
+    font-size: 16px;
+}
+
+.editor-controls input[type="color"] {
+    width: 100%;
+    height: 55px;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+}
+
+.line-actions,
+.text-actions,
+.move-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.line-actions button,
+.text-actions button,
+.move-actions button {
+    flex: 1;
+}
+
+.download-btn {
+    display: block;
+    text-align: center;
+    background-color: var(--clr-primary);
+    color: var(--clr-light);
+    text-decoration: none;
+}
