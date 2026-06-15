@@ -17,6 +17,31 @@
     font-size: 16px;
 }
 
+.saved-memes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.saved-meme {
+    position: relative;
+}
+
+.saved-meme img {
+    width: 125px;
+    height: 125px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.saved-meme button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    border: none;
+    cursor: pointer;
+}
+
 @media (max-width: 600px) {
     .gallery-container {
         padding: 20px;

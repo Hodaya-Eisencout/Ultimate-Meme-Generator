@@ -26,7 +26,10 @@ function renderSavedMemes() {
     const memes = getSavedMemes()
 
     const strHTML = memes.map(meme => `
-        <img src="${meme.imgUrl}" onclick="onSavedMemeSelect(${meme.id})">
+        <div class="saved-meme">
+            <img src="${meme.imgUrl}" onclick="onSavedMemeSelect(${meme.id})">
+            <button onclick="onDeleteSavedMeme(event, ${meme.id})">×</button>
+        </div>
     `).join('')
 
     document.querySelector('.saved-memes').innerHTML = strHTML
@@ -37,4 +40,11 @@ function onSavedMemeSelect(savedMemeId) {
     showEditor()
     renderMeme()
     updateLineInput()
+}
+
+function onDeleteSavedMeme(ev, savedMemeId) {
+    ev.stopPropagation()
+
+    deleteSavedMeme(savedMemeId)
+    renderSavedMemes()
 }

@@ -37,6 +37,7 @@ function setLineTxt(txt) {
 
 function setImg(imgId) {
     gMeme.selectedImgId = imgId
+    gMeme.savedMemeId = null
 }
 
 function setColor(color) {
@@ -187,4 +188,12 @@ function setSavedMeme(savedMemeId) {
 
     gMeme = structuredClone(savedMeme.meme)
     gMeme.savedMemeId = savedMemeId
+}
+
+function deleteSavedMeme(savedMemeId) {
+    let savedMemes = getSavedMemes()
+
+    savedMemes = savedMemes.filter(meme => meme.id !== savedMemeId)
+
+    saveToStorage(STORAGE_KEY, savedMemes)
 }
