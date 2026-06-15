@@ -39,6 +39,8 @@ function setLineTxt(txt) {
 function setImg(imgId) {
     gMeme.selectedImgId = imgId
     gMeme.savedMemeId = null
+    gUserImg = null
+    resetMeme()
 }
 
 function setColor(color) {
@@ -201,8 +203,36 @@ function deleteSavedMeme(savedMemeId) {
 
 function setUserImg(imgUrl) {
     gUserImg = imgUrl
+    gMeme.selectedImgId = null
+    gMeme.savedMemeId = null
+    resetMeme()
 }
 
 function getUserImg() {
     return gUserImg
+}
+
+function resetMeme() {
+    gMeme.selectedLineIdx = 0
+    gMeme.savedMemeId = null
+    gMeme.lines = [
+        {
+            txt: 'Top Text',
+            size: 40,
+            color: 'white',
+            x: 250,
+            y: 80,
+            align: 'center',
+            fontFamily: 'Arial'
+        },
+        {
+            txt: 'Bottom Text',
+            size: 40,
+            color: 'white',
+            x: 250,
+            y: 160,
+            align: 'center',
+            fontFamily: 'Arial'
+        }
+    ]
 }
