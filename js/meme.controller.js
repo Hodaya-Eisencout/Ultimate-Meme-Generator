@@ -2,6 +2,7 @@
 
 var gElCanvas
 var gCtx
+var gStartPos
 
 function initMeme() {
     gElCanvas = document.querySelector('#meme-canvas')
@@ -149,4 +150,62 @@ function onAddSticker(sticker) {
     addSticker(sticker)
     renderMeme()
     updateLineInput()
+}
+
+function onDown(ev) {
+    const pos = {
+        x: ev.offsetX,
+        y: ev.offsetY
+    }
+
+    const clickedLineIdx = getClickedLineIdx(pos)
+
+    if (clickedLineIdx === -1) return
+
+    setSelectedLine(clickedLineIdx)
+    setLineDrag(true)
+    gStartPos = pos
+
+    renderMeme()
+    updateLineInput()
+}
+
+function onMove(ev) {
+    if (!isLineDrag()) return
+
+    const pos = {
+        x: ev.offsetX,
+        y: ev.offsetY
+    }
+
+    const dx = pos.x - gStartPos.x
+    const dy = pos.y - gStartPos.y
+
+    moveSelectedLine(dx, dy)
+
+    gStartPos = pos
+
+    renderMeme()
+}
+
+function onUp() {
+    setLineDrag(false)
+}
+
+function getClickedLineIdx(pos) {
+    const meme = getMeme()
+
+    return meme.lines.findIndex(line => {
+        const textWidth = gCtx.measureText(line.txt).width
+
+        const minX = line.x - textWidth / 2 - 10
+        const maxX = line.x + textWidth / 2 + 10
+        const minY = line.y - line.size
+        const maxY = line.y + 15
+
+        return pos.x >= minX &&
+            pos.x <= maxX &&
+            pos.y >= minY &&
+            pos.y <= maxY
+    })
 }

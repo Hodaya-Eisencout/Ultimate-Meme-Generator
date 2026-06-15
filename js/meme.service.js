@@ -131,3 +131,20 @@ function addSticker(sticker) {
     gMeme.lines.push(line)
     gMeme.selectedLineIdx = gMeme.lines.length - 1
 }
+
+var gIsDrag = false
+
+function setLineDrag(isDrag) {
+    gIsDrag = isDrag
+}
+
+function isLineDrag() {
+    return gIsDrag
+}
+
+function moveSelectedLine(dx, dy) {
+    const line = getSelectedLine()
+
+    line.x += dx
+    line.y += dy
+}

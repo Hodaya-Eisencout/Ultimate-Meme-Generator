@@ -38,7 +38,8 @@
             <div class="editor-layout">
 
                 <div class="canvas-container">
-                    <canvas id="meme-canvas" width="500" height="500" onclick="onCanvasClick(event)">
+                    <canvas id="meme-canvas" width="500" height="500" onmousedown="onDown(event)"
+                        onmousemove="onMove(event)" onmouseup="onUp()" onmouseleave="onUp()">
                     </canvas>
                 </div>
 
