@@ -17,7 +17,6 @@
 
             <nav class="main-nav">
                 <a href="#" onclick="onBackToGallery()">Gallery</a>
-                <a href="#">About</a>
             </nav>
         </div>
     </header>
@@ -86,8 +85,10 @@
                         <option value="Courier New">Courier New</option>
                     </select>
 
-                    <input type="color" value="#ffffff" oninput="onSetColor(this.value)">
-
+                    <div class="color-control">
+                        <span>🎨</span>
+                        <input class="color-picker" type="color" onchange="onSetColor(this.value)">
+                    </div>
                     <div class="move-actions">
                         <button onclick="onMoveLine(-10)">⬆</button>
                         <button onclick="onMoveLine(10)">⬇</button>
@@ -101,12 +102,19 @@
                         <button onclick="onAddSticker('😱')">😱</button>
                     </div>
 
-                    <a class="download-btn" href="#" onclick="onDownloadMeme(this)" download="my-meme.jpg">
-                        Download
-                    </a>
-                    <button class="share-btn" onclick="onShareMeme()">Share</button>
-                    <button class="share-btn" onclick="onSaveMeme()">Save</button>
+                    <div class="action-buttons">
+                        <a class="download-btn" href="#" onclick="onDownloadMeme(this)" download="my-meme.jpg">
+                            Download
+                        </a>
 
+                        <button class="share-btn" onclick="onShareMeme()">
+                            Share
+                        </button>
+
+                        <button class="save-btn" onclick="onSaveMeme()">
+                            Save
+                        </button>
+                    </div>
                 </div>
 
             </div>
