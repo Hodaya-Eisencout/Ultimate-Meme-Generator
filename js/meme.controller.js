@@ -215,3 +215,19 @@ function onSaveMeme() {
     saveMeme(dataUrl)
     renderSavedMemes()
 }
+
+async function onShareMeme() {
+    const dataUrl = gElCanvas.toDataURL('image/jpeg')
+    const blob = await (await fetch(dataUrl)).blob()
+
+    const file = new File([blob], 'my-meme.jpg', { type: blob.type })
+
+    if (navigator.share && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+            title: 'My Meme',
+            files: [file]
+        })
+    } else {
+        alert('Sharing is not supported in this browser')
+    }
+}
