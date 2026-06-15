@@ -42,6 +42,15 @@
     cursor: pointer;
 }
 
+.upload-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #ff7f00;
+    color: white;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
 @media (max-width: 600px) {
     .gallery-container {
         padding: 20px;
@@ -56,3 +65,4 @@
         width: 100%;
     }
 }
+

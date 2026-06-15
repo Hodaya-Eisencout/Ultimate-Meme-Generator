@@ -27,7 +27,12 @@
 
             <h2>Gallery</h2>
 
-            <input type="text" class="search-input" placeholder="Search memes...">
+            <input type="text" class="search-input" placeholder="Search memes..." oninput="onSetFilter(this.value)">
+           
+            <label class="upload-btn">
+                Upload Image
+                <input type="file" accept="image/*" onchange="onImgInput(event)" hidden>
+            </label>
 
             <div class="gallery-images"></div>
 

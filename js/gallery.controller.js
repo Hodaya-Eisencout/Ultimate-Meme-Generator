@@ -48,3 +48,18 @@ function onDeleteSavedMeme(ev, savedMemeId) {
     deleteSavedMeme(savedMemeId)
     renderSavedMemes()
 }
+
+function onSetFilter(filterBy) {
+    setFilterBy(filterBy)
+    renderGallery()
+}
+
+function onImgInput(ev) {
+    const reader = new FileReader()
+
+    reader.onload = (event) => {
+        onUserImgReady(event.target.result)
+    }
+
+    reader.readAsDataURL(ev.target.files[0])
+}

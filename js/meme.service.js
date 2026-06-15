@@ -1,5 +1,6 @@
 'use strict'
 var STORAGE_KEY = 'savedMemes'
+var gUserImg = null
 
 var gMeme = {
     selectedImgId: 1,
@@ -196,4 +197,12 @@ function deleteSavedMeme(savedMemeId) {
     savedMemes = savedMemes.filter(meme => meme.id !== savedMemeId)
 
     saveToStorage(STORAGE_KEY, savedMemes)
+}
+
+function setUserImg(imgUrl) {
+    gUserImg = imgUrl
+}
+
+function getUserImg() {
+    return gUserImg
 }

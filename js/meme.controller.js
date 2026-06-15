@@ -13,10 +13,15 @@ function initMeme() {
 
 function renderMeme() {
     const meme = getMeme()
-    const img = getImgById(meme.selectedImgId)
-
+    const userImg = getUserImg()
     const elImg = new Image()
-    elImg.src = img.url
+
+    if (userImg) {
+        elImg.src = userImg
+    } else {
+        const img = getImgById(meme.selectedImgId)
+        elImg.src = img.url
+    }
 
     elImg.onload = () => {
         gCtx.drawImage(elImg, 0, 0, gElCanvas.width, gElCanvas.height)
@@ -103,9 +108,9 @@ function onCanvasClick(ev) {
         const maxY = line.y + 15
 
         return clickedPos.x >= minX &&
-               clickedPos.x <= maxX &&
-               clickedPos.y >= minY &&
-               clickedPos.y <= maxY
+            clickedPos.x <= maxX &&
+            clickedPos.y >= minY &&
+            clickedPos.y <= maxY
     })
 
     if (clickedLineIdx === -1) return
@@ -230,4 +235,11 @@ async function onShareMeme() {
     } else {
         alert('Sharing is not supported in this browser')
     }
+}
+
+function onUserImgReady(imgUrl) {
+    setUserImg(imgUrl)
+
+    showEditor()
+    renderMeme()
 }
