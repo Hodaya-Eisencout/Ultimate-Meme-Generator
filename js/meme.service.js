@@ -163,11 +163,13 @@ function saveMeme(dataUrl) {
 
         savedMeme.imgUrl = dataUrl
         savedMeme.meme = structuredClone(gMeme)
+        savedMeme.userImg = gUserImg
     } else {
         const savedMeme = {
             id: Date.now(),
             imgUrl: dataUrl,
-            meme: structuredClone(gMeme)
+            meme: structuredClone(gMeme),
+            userImg: gUserImg
         }
 
         gMeme.savedMemeId = savedMeme.id
@@ -191,6 +193,7 @@ function setSavedMeme(savedMemeId) {
 
     gMeme = structuredClone(savedMeme.meme)
     gMeme.savedMemeId = savedMemeId
+    gUserImg = savedMeme.userImg || null
 }
 
 function deleteSavedMeme(savedMemeId) {
