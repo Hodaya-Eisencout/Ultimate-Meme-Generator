@@ -26,8 +26,15 @@ function renderSavedMemes() {
     const memes = getSavedMemes()
 
     const strHTML = memes.map(meme => `
-        <img src="${meme}">
+        <img src="${meme.imgUrl}" onclick="onSavedMemeSelect(${meme.id})">
     `).join('')
 
     document.querySelector('.saved-memes').innerHTML = strHTML
+}
+
+function onSavedMemeSelect(savedMemeId) {
+    setSavedMeme(savedMemeId)
+    showEditor()
+    renderMeme()
+    updateLineInput()
 }

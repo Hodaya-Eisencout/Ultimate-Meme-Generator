@@ -4,6 +4,7 @@ var STORAGE_KEY = 'savedMemes'
 var gMeme = {
     selectedImgId: 1,
     selectedLineIdx: 0,
+    savedMemeId: null,
     lines: [
         {
             txt: 'Top Text',
@@ -153,11 +154,37 @@ function moveSelectedLine(dx, dy) {
 function saveMeme(dataUrl) {
     const savedMemes = loadFromStorage(STORAGE_KEY) || []
 
-    savedMemes.push(dataUrl)
+    if (gMeme.savedMemeId) {
+        const savedMeme = savedMemes.find(meme => meme.id === gMeme.savedMemeId)
+
+        savedMeme.imgUrl = dataUrl
+        savedMeme.meme = structuredClone(gMeme)
+    } else {
+        const savedMeme = {
+            id: Date.now(),
+            imgUrl: dataUrl,
+            meme: structuredClone(gMeme)
+        }
+
+        gMeme.savedMemeId = savedMeme.id
+        savedMeme.meme.savedMemeId = savedMeme.id
+
+        savedMemes.push(savedMeme)
+    }
 
     saveToStorage(STORAGE_KEY, savedMemes)
 }
 
 function getSavedMemes() {
     return loadFromStorage(STORAGE_KEY) || []
+}
+
+function setSavedMeme(savedMemeId) {
+    const savedMemes = getSavedMemes()
+    const savedMeme = savedMemes.find(meme => meme.id === savedMemeId)
+
+    if (!savedMeme) return
+
+    gMeme = structuredClone(savedMeme.meme)
+    gMeme.savedMemeId = savedMemeId
 }
